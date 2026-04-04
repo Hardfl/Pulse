@@ -3,8 +3,6 @@ import random
 
 st.set_page_config(page_title="Pulse", layout="centered")
 
-# STYLE
-
 st.markdown("""
 <style>
 .card {
@@ -16,18 +14,16 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("Pulse")
+st.title("⚡ Pulse")
 st.write("Real-time decisions for your body and brain")
 
+sleep = st.slider("😴 Hours of sleep", 0, 10, 6)
+stress = st.slider("😵 Stress level", 1, 10, 5)
+time_available = st.selectbox("⏱️ Time available", ["5 min", "10 min", "20 min"])
+goal = st.selectbox("🎯 Goal", ["Study", "Stay awake", "Stay full", "Quick energy"])
+mode = st.selectbox("⚙️ Mode", ["Normal", "Study Mode", "Recovery Mode", "Emergency Mode"])
 
-# INPUTS
-sleep = st.slider("Hours of sleep", 0, 10, 6)
-stress = st.slider("Stress level", 1, 10, 5)
-time_available = st.selectbox(“Time available", ["5 min", "10 min", "20 min"])
-goal = st.selectbox("Goal", ["Study", "Stay awake", "Stay full", "Quick energy"])
-mode = st.selectbox("Mode", ["Normal", "Study Mode", "Recovery Mode", "Emergency Mode"])
 
-# DATASET
 foods = [
     {"name": "Banana + peanut butter", "time": 2, "price": 2, "energy": "quick"},
     {"name": "Greek yogurt + granola", "time": 3, "price": 4, "energy": "balanced"},
@@ -38,9 +34,6 @@ foods = [
     {"name": "Bagel + cream cheese", "time": 3, "price": 3, "energy": "quick"},
     {"name": "Smoothie", "time": 5, "price": 6, "energy": "balanced"},
 ]
-
-
-# BUTTON
 
 if st.button("What should I do right now?"):
 
@@ -63,16 +56,16 @@ if st.button("What should I do right now?"):
         confidence = "High"
 
     # DISPLAY ENERGY
-    st.subheader(f” {state}")
+    st.subheader(f"⚡ {state}")
     st.progress(energy_score)
     st.write(f"Energy Score: {energy_score}/100")
     st.write(tone)
 
     # CONTEXT
-    st.subheader("Context")
+    st.subheader("📍 Context")
     st.write("College Ave campus")
-    st.write("Dining Hall: OPEN")
-    st.write("Nearby: Cafe West, RU Hungry")
+    st.write("🏫 Dining Hall: OPEN")
+    st.write("🍔 Nearby: Cafe West, RU Hungry")
 
     # FILTER FOOD
     max_time = int(time_available.split()[0])
@@ -91,27 +84,27 @@ if st.button("What should I do right now?"):
     best = choices[0]
     backup = choices[1] if len(choices) > 1 else None
 
-
     st.subheader("🍽️ Your Decision")
 
     st.markdown(f"""
     <div class="card">
-     <b>Best:</b> {best['name']} <br>
-    {best['time']} min |  ${best['price']} <br>
-    Energy boost in ~10–15 min <br>
-     Lasts ~2–3 hours
+    ⭐ <b>Best:</b> {best['name']} <br>
+    ⏱ {best['time']} min | 💸 ${best['price']} <br>
+    ⚡ Energy boost in ~10–15 min <br>
+    ⏳ Lasts ~2–3 hours
     </div>
     """, unsafe_allow_html=True)
 
     if backup:
         st.markdown(f"""
         <div class="card">
-         <b>Backup:</b> {backup['name']} <br>
+        👉 <b>Backup:</b> {backup['name']} <br>
         ⏱ {backup['time']} min | 💸 ${backup['price']}
         </div>
         """, unsafe_allow_html=True)
 
-    st.subheader(" If you ignore this")
+
+    st.subheader("⚠️ If you ignore this")
 
     if state == "Low Energy":
         st.write("You'll likely crash in 20–30 min and lose focus completely.")
@@ -120,12 +113,12 @@ if st.button("What should I do right now?"):
     else:
         st.write("You'll waste your peak focus window.")
 
- 
-    st.subheader("Next Steps")
+
+    st.subheader("🚀 Next Steps")
 
     if mode == "Emergency Mode":
         st.error("Don't overthink.")
-        st.write(" Eat NOW")
+        st.write("👉 Eat NOW → start immediately")
     
     elif state == "Low Energy":
         st.write("1. Eat something quick")
@@ -140,11 +133,11 @@ if st.button("What should I do right now?"):
         st.write("1. Start studying immediately")
         st.write("2. Take breaks every 60–90 min")
 
-
-    st.subheader("Confidence Level")
+    st.subheader("🤖 Confidence Level")
     st.write(f"{confidence}")
 
-    st.subheader(“Why this works")
+
+    st.subheader("🧠 Why this works")
 
     st.write(
         f"You slept {sleep} hours and reported stress level {stress}. "
