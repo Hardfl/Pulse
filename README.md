@@ -83,7 +83,11 @@ Streamlit provides an accessible interface for collecting user inputs and displa
 
 ## Application Preview
 
-<!-- Insert application screenshots here -->
+The following example demonstrates how Pulse translates
+user inputs into an energy score, food recommendations,
+and personalized productivity strategies.
+
+![Pulse Application Demo](pulse-demo.png)
 
 ## Running Locally
 
@@ -118,7 +122,7 @@ streamlit run app.py
 
 ## Recognition
 
-Pulse earned 2nd place in the Health Track at Rutgers Code for Impact 2026.
+Pulse earned 2nd place in the Health Track at Rutgers Code for Impact 2026. Thank you to my partner Alveena Aftab and judge 
 
 ## Project Demo
 
